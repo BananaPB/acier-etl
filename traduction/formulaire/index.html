@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbitrages de traduction</title>
+<meta name="claude:search" content="Formulaire d'arbitrage pour un glossaire de traduction anglais-français d'un jeu de rôle. Chaque terme propose une traduction, des alternatives et un champ libre ; un clic enregistre le choix. Ressemble à une feuille d'épreuves de relecture avec une barre de progression.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, efficace, outil de relecteur
+   IDEA: une feuille d'épreuves — chaque terme est un feuillet qu'on paraphe
+   PICTURE: le formulaire lui-même, feuillets empilés, repliés une fois paraphés
+   COLOUR and TYPE: blanc / encre acier, accent rouge forge ; Barlow Condensed pour les termes, Source Sans 3
+   LAYOUT: une colonne de 760px, barre de progression collante en haut */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#141618);--panel:light-dark(#f4f5f6,#1d2023);--ink:light-dark(#16181b,#eceef0);
+  --muted:light-dark(#5b6672,#9aa5b1);--line:light-dark(#dde1e5,#2e3338);--steel:light-dark(#3e4c5a,#b9c4cf);
+  --red:light-dark(#b8231c,#ff6b5e);--redsoft:light-dark(#fbeceb,#3a1f1d);--ok:light-dark(#2f6b3a,#7fd28f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 80px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{padding-top:14px;padding-bottom:12px}
+h1{font:600 clamp(30px,5vw,44px)/1.05 "Barlow Condensed",sans-serif;margin:18px 0 6px;text-wrap:balance}
+.intro{color:var(--muted);margin:0 0 4px;max-width:62ch}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.meter{flex:1 1 220px;height:10px;background:var(--panel);border-radius:5px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.count{font:600 17px "Barlow Condensed",sans-serif;white-space:nowrap}
+.status{font-size:13px;color:var(--muted)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--steel)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label.opt:focus-within{outline:2px solid var(--red);outline-offset:2px}
+button.primary{background:var(--red);border-color:var(--red);color:#fff}
+button.ghost{border-color:transparent;color:var(--steel);padding:0 8px}
+h2{font:600 22px/1.2 "Barlow Condensed",sans-serif;margin:34px 0 10px;color:var(--steel)}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:10px 0;background:var(--bg)}
+.card.prio{border-left:4px solid var(--red)}
+.term{font:600 24px/1.15 "Barlow Condensed",sans-serif;margin:0}
+.grp{font-size:13px;color:var(--muted);margin:2px 0 0}
+.note{font-size:15px;color:var(--muted);margin:8px 0 0;max-width:65ch}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+label.opt{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:22px;cursor:pointer;background:var(--panel)}
+label.opt input{position:absolute;opacity:0;pointer-events:none}
+label.opt small{font-size:13px;color:var(--muted)}
+label.opt.on{border-color:var(--red);background:var(--redsoft)}
+label.opt.on small{color:var(--red)}
+.other{display:none;gap:8px;margin-top:10px;flex-wrap:wrap}
+.other.show{display:flex}
+input[type=text],textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);flex:1 1 240px}
+textarea{width:100%;min-height:72px;resize:vertical}
+.rem{margin-top:8px}
+.rem summary{cursor:pointer;color:var(--steel);font-size:14px;min-height:32px;display:flex;align-items:center}
+.rem .row{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.done{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.done .term{font-size:20px}
+.arrow{color:var(--muted)}
+.pick{font-weight:600;color:var(--ok)}
+.done .say{flex:1 1 auto;font-size:13px;color:var(--muted)}
+.empty{padding:40px 0;color:var(--muted)}
+.dialog{display:none;margin-top:10px;padding:12px;border:1px solid var(--red);border-radius:8px;background:var(--redsoft)}
+.dialog.show{display:block}
+.dialog p{margin:0 0 8px}
+#copyout{display:none;margin-top:10px}
+#copyout.show{display:block}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+@media(max-width:600px){.term{font-size:21px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="bar">
+    <div class="meter" aria-hidden="true"><i id="fill"></i></div>
+    <span class="count" id="count">0 / 0</span>
+  </div>
+  <div class="status" id="status">Chargement des questions…</div>
+</div></header>
+
+<main class="wrap">
+  <h1>Arbitrages du glossaire</h1>
+  <p class="intro">Un clic par terme : valider la proposition, choisir une alternative ou écrire la vôtre. Chaque choix est enregistré aussitôt ; le feuillet se replie, cliquez « Modifier » pour revenir dessus.</p>
+  <div class="tools">
+    <button id="bulk" type="button">Valider toutes les propositions restantes</button>
+    <button id="hide" type="button" aria-pressed="false">Masquer les termes tranchés</button>
+    <button id="copy" type="button" class="ghost">Copier les réponses</button>
+  </div>
+  <div class="dialog" id="confirm" role="alertdialog" aria-labelledby="cfm">
+    <p id="cfm"></p>
+    <button id="cfmyes" type="button" class="primary">Oui, tout valider</button>
+    <button id="cfmno" type="button">Annuler</button>
+  </div>
+  <textarea id="copyout" readonly aria-label="Réponses au format JSON"></textarea>
+  <div id="list"><p class="empty">Les questions arrivent…</p></div>
+</main>
+
+<script>
+{
+const KEY='arbitrages-glossaire-v1';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let Q=[], R={}, db=null, hideDone=false, open=new Set(), pending=false;
+try{R=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){R={}}
+const keepLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}};
+const status=t=>{$('#status').textContent=t};
+
+function label(q,r){
+  if(!r) return '';
+  if(r.choix==='proposition') return q.fr;
+  return r.valeur||'';
+}
+
+function card(q){
+  const r=R[q.id];
+  if(r && !open.has(q.id)){
+    if(hideDone) return '';
+    return `<div class="card${q.priorite?' prio':''}" data-id="${esc(q.id)}"><div class="done">
+      <span class="term">${esc(q.en)}</span><span class="arrow">→</span>
+      <span class="pick">${esc(label(q,r))}</span>
+      <span class="say">${r.choix==='autre'?'votre proposition':r.choix==='alternative'?'alternative':'proposition validée'}${r.commentaire?' · remarque':''}</span>
+      <button type="button" class="ghost" data-act="edit">Modifier</button></div></div>`;
+  }
+  const name='q-'+esc(q.id);
+  const opt=(val,txt,tag,on)=>`<label class="opt${on?' on':''}"><input type="radio" name="${name}" value="${esc(val)}" data-act="pick"${on?' checked':''}>${esc(txt)}${tag?` <small>${esc(tag)}</small>`:''}</label>`;
+  const alts=(q.alternatives||[]);
+  const isOther=r&&r.choix==='autre';
+  return `<div class="card${q.priorite?' prio':''}" data-id="${esc(q.id)}">
+    <p class="term">${esc(q.en)}</p>
+    <p class="grp">${esc(q.groupe||'')}</p>
+    ${q.note?`<p class="note">${esc(q.note)}</p>`:''}
+    <div class="opts" role="radiogroup" aria-label="${esc(q.en)}">
+      ${opt('__p',q.fr,'proposé',r&&r.choix==='proposition')}
+      ${alts.map(a=>opt(a,a,'',r&&r.choix==='alternative'&&r.valeur===a)).join('')}
+      ${opt('__o','Autre…','',isOther)}
+    </div>
+    <div class="other${isOther?' show':''}">
+      <input type="text" data-role="other" placeholder="Votre traduction" value="${isOther?esc(r.valeur):''}" aria-label="Votre traduction pour ${esc(q.en)}">
+      <button type="button" class="primary" data-act="saveother">Enregistrer</button>
+    </div>
+    <details class="rem"${r&&r.commentaire?' open':''}><summary>Ajouter une remarque</summary>
+      <div class="row"><textarea data-role="rem" aria-label="Remarque">${esc(r&&r.commentaire||'')}</textarea>
+      <button type="button" data-act="saverem">Enregistrer la remarque</button></div></details>
+  </div>`;
+}
+
+function render(){
+  const a=document.activeElement;
+  if(a && a.closest && a.closest('#list') && /INPUT|TEXTAREA/.test(a.tagName) && a.type!=='radio'){pending=true;return}
+  pending=false;
+  const done=Q.filter(q=>R[q.id]).length;
+  $('#count').textContent=`${done} / ${Q.length}`;
+  $('#fill').style.width=Q.length?(100*done/Q.length)+'%':'0';
+  if(!Q.length){$('#list').innerHTML='<p class="empty">Aucune question pour le moment.</p>';return}
+  const secs=[];
+  for(const q of Q){const s=q.section||'Questions';let g=secs.find(x=>x.s===s);if(!g){g={s,items:[]};secs.push(g)}g.items.push(q)}
+  $('#list').innerHTML=secs.map(g=>{
+    const body=g.items.map(card).join('');
+    const left=g.items.filter(q=>!R[q.id]).length;
+    if(!body) return '';
+    return `<h2>${esc(g.s)} <span class="status">· ${left} à trancher</span></h2>${body}`;
+  }).join('') || '<p class="empty">Tout est tranché. Merci !</p>';
+}
+document.addEventListener('focusout',()=>{if(pending)setTimeout(render,0)});
+
+const queue={};
+async function save(id,data){
+  const q=Q.find(x=>x.id===id); if(!q) return;
+  R[id]={...data,lot:q.lot||'',en:q.en,maj:new Date().toISOString()};
+  open.delete(id); keepLocal(); render();
+  if(!db){status('Réponses gardées dans ce navigateur — utilisez « Copier les réponses ».');return}
+  const run=async()=>{
+    try{await db.doc('reponses/'+id).set(R[id]);status('Enregistré.')}
+    catch(e){status(e&&e.code==='invalid_argument'?'Enregistrement refusé : copiez les réponses.':'Enregistrement impossible pour l\'instant, réessayez.')}
+  };
+  queue[id]=(queue[id]||Promise.resolve()).then(run);
+}
+
+$('#list').addEventListener('change',e=>{
+  const t=e.target; if(t.dataset.act!=='pick') return;
+  const c=t.closest('.card'), id=c.dataset.id, q=Q.find(x=>x.id===id);
+  if(t.value==='__o'){c.querySelector('.other').classList.add('show');c.querySelectorAll('label.opt').forEach(l=>l.classList.toggle('on',l.contains(t)));c.querySelector('[data-role=other]').focus();return}
+  const rem=(R[id]&&R[id].commentaire)||'';
+  if(t.value==='__p') save(id,{choix:'proposition',valeur:q.fr,commentaire:rem});
+  else save(id,{choix:'alternative',valeur:t.value,commentaire:rem});
+});
+$('#list').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const c=b.closest('.card'), id=c.dataset.id, q=Q.find(x=>x.id===id);
+  if(b.dataset.act==='edit'){open.add(id);render();return}
+  if(b.dataset.act==='saveother'){
+    const v=c.querySelector('[data-role=other]').value.trim(); if(!v) return;
+    save(id,{choix:'autre',valeur:v,commentaire:(R[id]&&R[id].commentaire)||''});
+  }
+  if(b.dataset.act==='saverem'){
+    const v=c.querySelector('[data-role=rem]').value.trim();
+    const cur=R[id]||{choix:'',valeur:''};
+    if(!cur.choix){status('Choisissez d\'abord une option, la remarque sera jointe.');return}
+    save(id,{choix:cur.choix,valeur:cur.valeur,commentaire:v});
+  }
+});
+$('#list').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.dataset.role==='other'){e.preventDefault();e.target.closest('.card').querySelector('[data-act=saveother]').click()}
+});
+
+$('#bulk').addEventListener('click',()=>{
+  const n=Q.filter(q=>!R[q.id]).length;
+  if(!n){status('Rien à valider.');return}
+  $('#cfm').textContent=`Valider la proposition pour les ${n} termes encore ouverts ?`;
+  $('#confirm').classList.add('show');
+});
+$('#cfmno').addEventListener('click',()=>$('#confirm').classList.remove('show'));
+$('#cfmyes').addEventListener('click',async()=>{
+  $('#confirm').classList.remove('show');
+  for(const q of Q.filter(q=>!R[q.id])){await save(q.id,{choix:'proposition',valeur:q.fr,commentaire:''});await queue[q.id]}
+});
+$('#hide').addEventListener('click',e=>{hideDone=!hideDone;e.currentTarget.setAttribute('aria-pressed',hideDone);e.currentTarget.textContent=hideDone?'Afficher tous les termes':'Masquer les termes tranchés';render()});
+$('#copy').addEventListener('click',async()=>{
+  const txt=JSON.stringify(R,null,1);
+  try{await navigator.clipboard.writeText(txt);status('Réponses copiées.')}
+  catch(e){const o=$('#copyout');o.value=txt;o.classList.add('show');o.select();status('Copie refusée : sélectionnez le texte ci-dessous.')}
+});
+
+render();
+(async()=>{
+  let timer=setTimeout(()=>status('Les questions ne sont pas encore joignables…'),10000);
+  try{db=await window.claude.use('db')}catch(e){db=null}
+  if(!db){clearTimeout(timer);status('Base indisponible : les réponses restent dans ce navigateur.');return}
+  db.collection('questions').orderBy('ordre').onSnapshot(s=>{
+    Q=s.docs.map(d=>({id:d.id,...d.data()}));
+    if(!s.metadata.fromCache){clearTimeout(timer);status(Q.length?'Prêt. Chaque clic est enregistré.':'Aucune question pour le moment.')}
+    render();
+  },()=>{clearTimeout(timer);status('Impossible de charger les questions.')});
+  db.collection('reponses').onSnapshot(s=>{
+    for(const d of s.docs) R[d.id]=d.data();
+    keepLocal(); render();
+  },()=>{});
+})();
+}
+</script>
+</body>
+</html>
