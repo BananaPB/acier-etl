@@ -271,6 +271,7 @@ func buildSectionTree(headings []*headingInfo, source []byte) []*Section {
 		sections[i] = &Section{
 			Heading:      h.text,
 			HeadingLevel: h.level,
+			Line:         h.lineNum,
 			Annotation:   h.annotation,
 		}
 	}

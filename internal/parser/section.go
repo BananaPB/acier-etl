@@ -6,6 +6,7 @@ import "strings"
 type Section struct {
 	Heading      string            // heading text (e.g., "Fury")
 	HeadingLevel int               // 1-6
+	Line         int               // 1-based source line of the heading (0 if unknown)
 	Annotation   map[string]string // from annotation pre-pass (nil if unannotated)
 	BodySource   string            // raw markdown body (between this heading and next)
 	Children     []*Section
