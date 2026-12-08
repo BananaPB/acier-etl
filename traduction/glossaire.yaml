@@ -1,594 +1,149 @@
-# Glossaire de traduction FR — Draw Steel
+# Glossaire FR — compléments et corrections au glossaire communautaire
 #
-# Source de vérité pour toute la traduction : un terme validé ici s'emploie
-# partout, à l'identique (texte du lien compris).
+# RÉFÉRENCE : le glossaire communautaire, base de la future traduction
+# officielle, importé dans traduction/glossaire-communautaire.csv par
+# traduction/outils/sync_glossaire.py (source et date dans le .meta.json).
 #
-# statut :
-#   proposé  → proposition jugée sûre ; validée tacitement sauf objection
-#   doute    → à arbitrer ; voir « alternatives » et « note »
-#   validé   → arbitré par le relecteur, ne plus modifier sans son accord
+# Ordre de priorité pour trouver la traduction d'un terme :
+#   1. le glossaire communautaire, avec corrections_du_tableur appliquées
+#      (coquilles et décalages, chacun consigné avec la valeur fautive)
+#   2. complements ci-dessous (termes absents du tableur)
+# État des corrections après chaque import : traduction/corrections-etat.md
+# traduction/outils/terme.py applique cet ordre :
+#   python3 -I traduction/outils/terme.py "Inspiring Strike"
 #
-# scc : cible du lien scc.v1:mcdm.heroes.v1/<scc> quand le terme est lié.
-# Les cibles de lien ne se traduisent JAMAIS ; seul le texte entre [] change.
+# Ne jamais ajouter ici un terme que le tableur traduit déjà, sauf comme
+# correction justifiée. Un doute → le signaler pour arbitrage, ne pas trancher seul.
 #
-# Périmètre actuel : vocabulaire rencontré dans la classe Tacticien
-# (source steel-etl 1b57338, lignes 13695-14856 de Draw Steel Heroes.md).
+# statut : proposé (sûr, validé sauf objection) | doute (à arbitrer) | validé (arbitré)
 
 conventions:
-  - "Vouvoiement pour « you » (le joueur) ; tutoiement dans les noms d'abilities qui sont des répliques adressées à un allié."
-  - "Titres en minuscules sauf le premier mot et les noms propres (« Frappe inspirante », pas « Frappe Inspirante »)."
-  - "Typographie française : espace insécable avant « : ; ! ? », guillemets « », nombres inchangés (≤11, 12-16, 17+)."
+  - "Le glossaire communautaire fait foi, y compris sur les choix faits avant son adoption (arbitré le 2026-12-08)."
+  - "Typographie du glossaire communautaire (usage québécois) : aucune espace avant ! ? ; (« Achevez-les! »), espace insécable avant « : », guillemets « » avec espaces insécables."
+  - "Parenthèses dans une traduction du tableur = partie facultative. Dans un nom (titre d'aptitude, de capacité, d'option) on prend la forme courte, sans la partie entre parenthèses : « (Grand) Stratège » → « Stratège ». Exception : les abréviations, « Force (F) » se garde entière. Barre oblique « A / B » : choisir selon le contexte."
+  - "Coquilles évidentes du tableur (orthographe, accents) : corriger et consigner dans corrections_du_tableur."
+  - "Vouvoiement pour « you » adressé au joueur. Les noms de capacités qui sont des répliques gardent la personne choisie par le tableur."
+  - "Titres en minuscules sauf le premier mot et les noms propres (« Frappe inspirante »)."
   - "« squares » → « cases »."
-  - "Abréviations de caractéristiques : F, A, R, I, P (voir caractéristiques)."
-  - "Notation de puissance : « F < FAIBLE », « R < MOYENNE », « P < FORTE »."
-  - "« (save ends) » → « (fin sur sauvegarde) » ; « (EoT) » → « (FdT) »."
-  - "Annotations, @id, cibles scc, structure markdown : jamais traduits."
-termes_transverses:
-  - en: feature
-    fr: aptitude
-    statut: validé
-    note: >
-      Terme parapluie (features de classe, de kit…). « compétence » est réservé
-      à skill. Si « aptitude », alors ability → « capacité ».
-  - en: ability
-    fr: capacité
-    statut: validé
-    note: Lié à « feature » ci-dessus ; les deux doivent rester distincts.
-  - en: skill
-    fr: compétence
-    statut: proposé
-  - en: skill group
-    fr: groupe de compétences
-    statut: proposé
-  - en: Director
-    fr: Réalisateur
-    statut: validé
-    note: Le MJ de Draw Steel. « Directeur » est littéral mais sonne administratif.
-  - en: NPC
-    fr: PNJ
-    scc: rule.general/npc
-    statut: proposé
-  - en: follower
-    fr: suivant
-    scc: rule.general/follower
-    statut: proposé
-  - en: hero
-    fr: héros
-    statut: proposé
-  - en: class
-    fr: classe
-    statut: proposé
-  - en: subclass
-    fr: sous-classe
-    scc: rule.general/subclass
-    statut: proposé
-  - en: kit
-    fr: kit
-    statut: proposé
-    note: Terme de jeu court et déjà employé en français.
-  - en: perk
-    fr: atout
-    statut: proposé
-  - en: echelon
-    fr: échelon
-    scc: rule.general/echelon
-    statut: proposé
-  - en: XP
-    fr: PX
-    scc: rule.resource/experience
-    statut: proposé
-  - en: supernatural
-    fr: surnaturel
-    scc: rule.general/supernatural
-    statut: proposé
+  - "Caractéristiques abrégées F, A, R, I, P ; notation d'intensité « F < FAIBLE », « R < MOYENNE », « P < FORTE »."
+  - "« (save ends) » → « (sauvegarde annule) » ; « (EoT) » → « (FdT) »."
+  - "Ressources héroïques : majuscule, invariables après un nombre (« Frappe inspirante (3 Concentration) », « Dépensez 1 Concentration », « vous gagnez 2 Concentration »)."
+  - "Annotations, @id, cibles scc, structure markdown : jamais traduits. Seul le texte entre [] d'un lien change."
 
-caracteristiques:
-  - en: characteristic
-    fr: caractéristique
-    scc: rule.character/characteristic
-    statut: proposé
-  - en: Might (M)
-    fr: Force (F)
-    scc: rule.character/might
-    statut: validé
-    note: >
-      « Puissance » entrerait en collision avec Power Roll (jet de puissance) et
-      avec l'abréviation P de Présence. « Force » garde 5 initiales distinctes.
-  - en: Agility (A)
-    fr: Agilité (A)
-    scc: rule.character/agility
-    statut: proposé
-  - en: Reason (R)
-    fr: Raison (R)
-    scc: rule.character/reason
-    statut: proposé
-  - en: Intuition (I)
-    fr: Intuition (I)
-    scc: rule.character/intuition
-    statut: proposé
-  - en: Presence (P)
-    fr: Présence (P)
-    scc: rule.character/presence
-    statut: proposé
-  - en: potency
-    fr: intensité
-    scc: rule.character/potency
-    statut: validé
-    note: Même collision que Might avec « puissance ».
-  - en: weak / average / strong (potency)
-    fr: faible / moyenne / forte
-    statut: proposé
-  - en: Speed
-    fr: Vitesse
-    scc: rule.character/speed
-    statut: proposé
-  - en: Stability
-    fr: Stabilité
-    scc: rule.character/stability
-    statut: proposé
-  - en: size
-    fr: taille
-    scc: rule.character/size
-    statut: proposé
-
-des_et_tests:
-  - en: power roll
-    fr: jet de puissance
-    scc: rule.dice/power-roll
-    statut: proposé
-  - en: ability roll
-    fr: jet de capacité
-    scc: rule.dice/ability-roll
-    statut: proposé
-  - en: test
-    fr: test
-    scc: rule.test/test
-    statut: proposé
-  - en: montage test
-    fr: test de montage
-    scc: rule.test/montage-test
-    statut: validé
-  - en: edge
-    fr: avantage
-    scc: rule.dice/edge
-    statut: proposé
-    note: Usage établi en JDR francophone (D&D 5e VF).
-  - en: bane
-    fr: désavantage
-    scc: rule.dice/bane
-    statut: proposé
-  - en: bonus / penalty
-    fr: bonus / malus
-    scc: rule.dice/bonuses-and-penalties
-    statut: proposé
-  - en: tier (1, 2, 3)
-    fr: palier
-    statut: proposé
-  - en: critical hit
-    fr: coup critique
-    scc: rule.combat/critical-hit
-    statut: proposé
-  - en: saving throw
-    fr: jet de sauvegarde
-    scc: rule.general/saving-throw
-    statut: proposé
-  - en: (save ends)
-    fr: (fin sur sauvegarde)
-    statut: proposé
-  - en: rolled damage
-    fr: dégâts du jet
-    scc: rule.damage/rolled-damage
-    statut: validé
-  - en: damage immunity
-    fr: immunité aux dégâts
-    scc: rule.damage/damage-immunity
-    statut: proposé
-
-sante_et_ressources:
-  - en: Stamina
-    fr: Endurance
-    scc: rule.health/stamina
-    statut: proposé
-  - en: temporary Stamina
-    fr: Endurance temporaire
-    scc: rule.health/temporary-stamina
-    statut: proposé
-  - en: Recovery / Recoveries
-    fr: Récupération / Récupérations
-    scc: rule.health/recoveries
-    statut: proposé
-  - en: recovery value
-    fr: valeur de récupération
-    scc: rule.health/recoveries
-    statut: proposé
-  - en: winded
-    fr: essoufflé
-    scc: rule.health/winded
-    statut: proposé
-  - en: dying
-    fr: mourant
-    scc: rule.health/dying
-    statut: proposé
-  - en: Heroic Resource
-    fr: Ressource héroïque
-    scc: rule.resource/heroic-resource
-    statut: proposé
-  - en: surge
-    fr: sursaut
-    scc: rule.resource/surge
-    statut: validé
-  - en: Victories
-    fr: Victoires
-    scc: rule.resource/victories
-    statut: proposé
-  - en: respite
-    fr: répit
-    scc: rule.resource/respite
-    statut: proposé
-  - en: Renown
-    fr: Renommée
-    scc: rule.resource/renown
-    statut: proposé
-
-combat:
-  - en: turn
-    fr: tour
-    scc: rule.combat/turn
-    statut: proposé
-  - en: combat round
-    fr: round de combat
-    scc: rule.combat/combat-round
-    statut: proposé
-  - en: EoT (end of turn)
-    fr: FdT (fin de tour)
-    scc: rule.combat/end-of-turn
-    statut: proposé
-  - en: Main action
-    fr: Action principale
-    scc: rule.combat/turn
-    statut: proposé
-  - en: Maneuver
-    fr: Manœuvre
-    scc: rule.combat/turn
-    statut: proposé
-  - en: free maneuver
-    fr: manœuvre gratuite
-    scc: rule.combat/free-maneuver
-    statut: proposé
-  - en: triggered action / Triggered
-    fr: action déclenchée / Déclenchée
-    scc: rule.combat/triggered-action
-    statut: proposé
-  - en: Free triggered
-    fr: Déclenchée gratuite
-    statut: proposé
-  - en: strike
-    fr: frappe
-    scc: rule.combat/strike
-    statut: proposé
-  - en: free strike
-    fr: frappe gratuite
-    scc: feature.common.main-actions/free-strike
-    statut: proposé
-  - en: signature ability
-    fr: capacité emblématique
-    scc: rule.combat/signature-ability
-    statut: validé
-  - en: heroic ability
-    fr: capacité héroïque
-    scc: rule.general/heroic-ability
-    statut: proposé
-  - en: Charge
-    fr: Charge
-    scc: feature.common.main-actions/charge
-    statut: proposé
-  - en: Hide
-    fr: Se cacher
-    scc: feature.common.maneuvers/hide
-    statut: proposé
-  - en: opportunity attack
-    fr: attaque d'opportunité
-    scc: rule.combat/opportunity-attack
-    statut: proposé
-  - en: adjacent
-    fr: adjacent
-    scc: rule.combat/adjacent
-    statut: proposé
-  - en: distance
-    fr: portée
-    scc: rule.combat/distance
-    statut: proposé
-  - en: line of effect
-    fr: ligne d'effet
-    scc: rule.combat/line-of-effect
-    statut: proposé
-  - en: cover
-    fr: abri
-    scc: rule.combat/cover
-    statut: proposé
-  - en: concealment
-    fr: dissimulation
-    scc: rule.combat/concealment
-    statut: proposé
-  - en: surprised
-    fr: surpris
-    scc: rule.combat/surprised
-    statut: proposé
-  - en: condition
-    fr: état
-    scc: rule.combat/condition
-    statut: proposé
-
-mots_cles_et_blocs_de_capacite:
-  - en: Melee (mot-clé et distance « Melee 1 »)
-    fr: Mêlée
-    scc: rule.combat/melee
-    statut: validé
-    note: « Mêlée 1 » est court et lisible dans les blocs ; « au corps à corps » en prose.
-  - en: Ranged (mot-clé et distance « Ranged 10 »)
-    fr: À distance
-    scc: rule.combat/ranged
-    statut: proposé
-  - en: Strike (mot-clé)
-    fr: Frappe
-    scc: rule.combat/strike
-    statut: proposé
-  - en: Weapon
-    fr: Arme
-    statut: proposé
-  - en: Magic
-    fr: Magie
-    statut: proposé
-  - en: Area
-    fr: Zone
-    statut: proposé
-  - en: burst (« 3 burst »)
-    fr: "onde (« onde 3 »)"
-    scc: rule.combat/burst
-    statut: validé
-  - en: Self / Self and two allies / One creature or object
-    fr: Vous-même / Vous et deux alliés / Une créature ou un objet
-    statut: proposé
-  - en: Effect
-    fr: Effet
-    statut: proposé
-  - en: Trigger
-    fr: Déclencheur
-    statut: proposé
-  - en: Special
-    fr: Spécial
-    statut: proposé
-  - en: Spend X Focus
-    fr: Dépensez X Concentration
-    statut: proposé
-
-deplacement:
-  - en: shift
-    fr: se décaler / décalage
-    scc: movement/shifting
-    statut: validé
-  - en: forced movement / force moved
-    fr: déplacement forcé / déplacé de force
-    scc: movement/forced-movement
-    statut: proposé
-  - en: push / pull / slide
-    fr: repousser / attirer / faire glisser
-    scc: movement/forced-movement
-    statut: proposé
-  - en: difficult terrain
-    fr: terrain difficile
-    scc: movement/difficult-terrain
-    statut: proposé
-
-etats:
-  - en: bleeding
-    fr: saignement
-    scc: condition/bleeding
-    statut: validé
-  - en: dazed
-    fr: étourdi
-    scc: condition/dazed
-    statut: validé
-  - en: frightened
-    fr: effrayé
-    scc: condition/frightened
-    statut: proposé
-  - en: grabbed
-    fr: agrippé
-    scc: condition/grabbed
-    statut: proposé
-  - en: prone
-    fr: à terre
-    scc: condition/prone
-    statut: proposé
-  - en: restrained
-    fr: entravé
-    scc: condition/restrained
-    statut: proposé
-  - en: slowed
-    fr: ralenti
-    scc: condition/slowed
-    statut: proposé
-  - en: taunted
-    fr: provoqué
-    scc: condition/taunted
-    statut: proposé
-  - en: weakened
-    fr: affaibli
-    scc: condition/weakened
-    statut: proposé
-
-competences_et_projets:
-  - en: intrigue / lore / interpersonal / exploration (skill groups)
-    fr: intrigue / savoir / relationnel / exploration
-    statut: proposé
-  - en: Lead
-    fr: Diriger
-    scc: skill.interpersonal/lead
-    statut: proposé
-  - en: Intimidate
-    fr: Intimider
-    scc: skill.interpersonal/intimidate
-    statut: proposé
-  - en: Downtime Projects
-    fr: "Projets d'intermède"
-    scc: chapter/downtime-projects
-    statut: validé
-  - en: project roll
-    fr: jet de projet
-    scc: rule.downtime/project-roll
-    statut: proposé
-  - en: crafting project / research project
-    fr: projet d'artisanat / projet de recherche
-    statut: proposé
-
-kits_cites:
-  - {en: Shining Armor, fr: Armure étincelante, scc: kit/shining-armor, statut: proposé}
-  - {en: Sniper, fr: Tireur d'élite, scc: kit/sniper, statut: proposé}
-  - {en: Martial Artist, fr: Artiste martial, scc: kit/martial-artist, statut: proposé}
-  - {en: Patient Shot, fr: Tir patient, scc: feature.ability.sniper/patient-shot, statut: proposé}
-  - {en: Protective Attack, fr: Attaque protectrice, scc: feature.ability.shining-armor/protective-attack, statut: proposé}
-  - {en: Battle Grace, fr: Grâce martiale, scc: feature.ability.martial-artist/battle-grace, statut: proposé}
-  - {en: shadow college, fr: collège d'ombre, scc: feature.shadow.level-1/shadow-college, statut: proposé}
-
-tacticien:
-  # Vocabulaire propre à la classe
-  - {en: Tactician, fr: Tacticien, scc: class/tactician, statut: proposé}
-  - {en: Tactical Doctrine, fr: Doctrine tactique, statut: proposé}
-  - en: Focus (Heroic Resource)
+corrections_du_tableur:
+  # Une correction remplace la traduction du tableur UNIQUEMENT pour la ligne dont
+  # « original » (et « sous_type » s'il est donné) correspond et dont la traduction
+  # vaut exactement « tableur ». Si le tableur change, elle cesse de s'appliquer et
+  # traduction/corrections-etat.md (régénéré à chaque import) la signale à revoir.
+  # Chaque correction corrige seulement l'erreur : le reste du texte du tableur est gardé.
+  - original: Focus
+    sous_type: Tactician
+    tableur: ""
     fr: Concentration
+    nature: décalage
+    raison: Case vide ; la ligne précédente (Tactical Doctrine) porte « Concentration ». Décalage d'une ligne.
     statut: validé
-    note: >
-      Nom de la ressource, avec majuscule et invariable après un nombre,
-      comme les autres ressources héroïques : « Frappe inspirante (3 Concentration) »,
-      « Dépensez 1 Concentration », « vous gagnez 2 Concentration ». Le verbe
-      « to focus » se traduit normalement (« se concentrer »).
-      Arbitré le 2026-12-07 après un premier choix « Focus ».
-  - {en: Insurgent, fr: Insurgé, statut: proposé}
-  - en: Mastermind
-    fr: Stratège
+  - original: Tactical Doctrine
+    sous_type: Tactician
+    tableur: Concentration
+    fr: Doctrine tactique
+    nature: décalage
+    raison: Même décalage que Focus ; la traduction de la doctrine manquait (traduction de notre cru).
     statut: validé
-  - {en: Vanguard, fr: Avant-garde, statut: proposé}
-  - {en: Mark / marked, fr: Marque / marqué, statut: proposé}
-  - {en: Mark Benefit, fr: Bénéfice de la marque, statut: proposé}
+  - original: Grabbed
+    tableur: Aggripé
+    fr: Agrippé
+    nature: orthographe
+    statut: validé
+  - original: "[Heroic Resource] in Combat"
+    tableur: "[Resource héroïque] en combat"
+    fr: "[Ressource héroïque] en combat"
+    nature: orthographe
+    statut: validé
+  - original: "[Heroic Resource] Outside of Combat"
+    tableur: "[Resource héroïque] hors combat"
+    fr: "[Ressource héroïque] hors combat"
+    nature: orthographe
+    statut: validé
+  - original: Death Comes for You All!
+    tableur: L'heure à sonné pour vous (tous)!
+    fr: L'heure a sonné pour vous (tous)!
+    nature: orthographe
+    statut: validé
+  - original: The Gods Command, You Obey
+    tableur: Les Dieux ordonnent, vous obéïssez
+    fr: Les Dieux ordonnent, vous obéissez
+    nature: orthographe
+    statut: validé
+  - original: Ssstop and Lisssten
+    tableur: Sssilence et obéïssssez
+    fr: Sssilence et obéisssssez
+    nature: orthographe
+    raison: Mot volontairement déformé ; seul le tréma fautif est corrigé, en gardant l'allongement.
+    statut: validé
+  - original: Mummy
+    tableur: Mommie
+    fr: Momie
+    nature: orthographe
+    statut: validé
+  - original: Olothec
+    tableur: Olotheque
+    fr: Olothèque
+    nature: orthographe
+    statut: validé
+
+complements:
+  # Notions générales absentes du tableur, dérivées de ses choix quand c'est possible
+  - {en: characteristic, fr: caractéristique, statut: proposé}
+  - {en: subclass, fr: sous-classe, statut: proposé}
+  - {en: NPC, fr: PNJ, statut: proposé, note: "Le tableur donne la forme longue « Personnage non-joueur »."}
+  - {en: echelon, fr: échelon, statut: proposé, note: "Dérivé de « Echelon of Play » → « Échelon de jeu »."}
+  - {en: combat round, fr: manche de combat, statut: proposé, note: "Dérivé de « Round » → « Manche »."}
+  - {en: skill group, fr: groupe de compétences, statut: proposé}
+  - en: intrigue / lore / interpersonal / exploration / crafting (skill groups)
+    fr: intrigue / savoir / interpersonnel / exploration / artisanat
+    statut: proposé
+    note: Dérivé des atouts du tableur (« Atout de savoir », « Atout interpersonnel »…).
+  - {en: Basics, fr: Notions de base, statut: proposé}
+  - {en: intrigue skill group, fr: groupe de compétences d'intrigue, statut: proposé}
+  - {en: lore skill group, fr: groupe de compétences de savoir, statut: proposé}
+  - {en: interpersonal skill group, fr: groupe de compétences interpersonnelles, statut: proposé}
+  - {en: exploration skill group, fr: groupe de compétences d'exploration, statut: proposé}
+  - {en: crafting skill group, fr: groupe de compétences d'artisanat, statut: proposé}
+  - {en: Downtime Projects (chapitre), fr: Projets passe-temps, statut: proposé, note: "Dérivé de « Downtime Project » → « Projet passe-temps »."}
+
+  # Blocs de capacité
+  - {en: Effect, fr: Effet, statut: proposé}
+  - {en: Trigger, fr: Déclencheur, statut: proposé}
+  - {en: Special, fr: Spécial, statut: proposé}
+  - {en: Triggered (type d'action abrégé dans un bloc), fr: Déclenchée, statut: proposé, note: "Abrégé de « Action déclenchée » (tableur)."}
+  - {en: Free triggered (abrégé), fr: Déclenchée libre, statut: proposé, note: "Abrégé de « Action déclenchée libre » (tableur)."}
+  - en: X burst (distance d'un bloc, « 3 burst »)
+    fr: Explosion X (« Explosion 3 »)
+    statut: proposé
+    note: Burst → Explosion (tableur) ; ordre aligné sur « Distance 10 », « Corps à corps 1 ».
+  - en: Self (distance) / Self (cible)
+    fr: Personnelle / Soi
+    statut: proposé
+    note: Les deux sens figurent au tableur ; « Self and each ally in the area » → « Soi et chaque allié dans la zone ».
+
+  # Tacticien
+  - {en: Focus in Combat / Focus Outside of Combat, fr: Concentration en combat / Concentration hors combat, statut: proposé}
+  - {en: Spend X Focus, fr: Dépensez X Concentration, statut: proposé}
+  - {en: N-Focus Ability, fr: Capacité à N Concentration, statut: validé}
+  - {en: Heightened Focus, fr: Concentration accrue, statut: validé}
   - {en: Doctrine Feature, fr: Aptitude de doctrine, statut: proposé}
   - {en: Doctrine Ability, fr: Capacité de doctrine, statut: proposé}
   - {en: Doctrine Triggered Action, fr: Action déclenchée de doctrine, statut: proposé}
-  - {en: N-Focus Ability, fr: Capacité à N Concentration, statut: validé}
-  - {en: Characteristic Increase, fr: Augmentation de caractéristique, statut: proposé}
-
-tacticien_aptitudes:
-  - {en: Commanding Presence, fr: Présence de commandement, statut: proposé}
-  - {en: Covert Operations, fr: Opérations clandestines, statut: proposé}
-  - en: Studied Commander
-    fr: Commandant érudit
-    statut: validé
-  - en: Field Arsenal
-    fr: Arsenal de terrain
-    statut: validé
-  - {en: Improved Field Arsenal, fr: Arsenal de terrain amélioré, statut: proposé}
+  - {en: Mark Benefit, fr: Bénéfice de la marque, statut: proposé}
   - {en: Tactician Abilities, fr: Capacités du tacticien, statut: proposé}
-  - {en: Kit Signature Ability, fr: Capacité emblématique de kit, statut: proposé}
-  - en: Goaded
-    fr: Incité
-    statut: validé
-    note: À distinguer de l'état « taunted » (provoqué).
-  - {en: Infiltration Tactics, fr: Tactiques d'infiltration, statut: proposé}
-  - {en: Melee Superiority, fr: Supériorité en mêlée, statut: proposé}
-  - en: Out of Position
-    fr: Mal placé
-    statut: validé
-  - en: Focus on Their Weaknesses
-    fr: Concentré sur leurs faiblesses
-    statut: validé
-  - {en: Anticipation, fr: Anticipation, statut: proposé}
-  - {en: Distracted, fr: Distrait, statut: proposé}
-  - {en: I Predicted That, fr: Je l'avais prévu, statut: proposé}
-  - {en: Leave No Trace, fr: Ne laisser aucune trace, statut: proposé}
-  - en: Shake It Off
-    fr: Reprends-toi
-    statut: validé
-  - {en: Tactical Offensive, fr: Offensive tactique, statut: proposé}
-  - {en: Master of Arms, fr: Maître d'armes, statut: proposé}
-  - {en: Grandmaster of Arms, fr: Grand maître d'armes, statut: proposé}
-  - {en: Heightened Focus, fr: Concentration accrue, statut: validé}
-  - {en: Seize the Initiative, fr: Saisir l'initiative, statut: proposé}
-  - {en: Asymmetric Warfare, fr: Guerre asymétrique, statut: proposé}
-  - {en: Grand Strategy, fr: Grande stratégie, statut: proposé}
-  - {en: Shock and Awe, fr: Choc et effroi, statut: proposé}
-  - {en: Bait and Ambush, fr: Appât et embuscade, statut: proposé}
-  - {en: Pincer Movement, fr: Mouvement en tenaille, statut: proposé}
-  - en: See Your Enemies Driven Before You
-    fr: Voir vos ennemis fuir devant vous
-    statut: validé
-    note: Clin d'œil à Conan le Barbare ; reprendre la réplique de la VF du film si on la retrouve.
-  - {en: Command, fr: Commandement, statut: proposé}
-  - en: True Focus
-    fr: Concentration absolue
-    statut: validé
-  - en: Warmaster
-    fr: Seigneur de guerre
-    statut: validé
-
-tacticien_capacites:
-  - {en: Advanced Tactics, fr: Tactiques avancées, statut: proposé}
-  - en: Overwatch
-    fr: Tir de couverture
-    statut: validé
-  - {en: Parry, fr: Parade, statut: proposé}
-  - {en: "\"Strike Now!\"", fr: "« Frappez maintenant ! »", statut: proposé}
-  - {en: Battle Cry, fr: Cri de guerre, statut: proposé}
-  - en: Concussive Strike
-    fr: Frappe étourdissante
-    statut: validé
-  - {en: Inspiring Strike, fr: Frappe inspirante, statut: proposé}
-  - {en: "Squad! Forward!", fr: "Escouade ! En avant !", statut: proposé}
-  - {en: Hammer and Anvil, fr: Le marteau et l'enclume, statut: proposé}
-  - en: Mind Game
-    fr: Manipulation
-    statut: validé
-  - {en: "Now!", fr: "Maintenant !", statut: proposé}
-  - {en: This Is What We Planned For, fr: C'est exactement ce qu'on avait prévu, statut: proposé}
-  - {en: Fog of War, fr: Brouillard de guerre, statut: proposé}
-  - en: Try Me Instead
-    fr: Essaie plutôt avec moi
-    statut: validé
-  - {en: "I've Got Your Back", fr: Je couvre tes arrières, statut: proposé}
-  - {en: Targets of Opportunity, fr: Cibles d'opportunité, statut: proposé}
-  - {en: No Dying on My Watch, fr: Personne ne meurt sous ma garde, statut: proposé}
-  - {en: "Squad! On Me!", fr: "Escouade ! Sur moi !", statut: proposé}
-  - {en: Frontal Assault, fr: Assaut frontal, statut: proposé}
-  - {en: "Hit 'Em Hard!", fr: "Frappez fort !", statut: proposé}
-  - {en: Rout, fr: Déroute, statut: proposé}
-  - {en: "Stay Strong and Focus!", fr: "Tenez bon et concentrez-vous !", statut: proposé}
-  - {en: "Squad! Gear Check!", fr: "Escouade ! Vérification du matériel !", statut: proposé}
-  - {en: "Squad! Remember Your Training!", fr: "Escouade ! Souvenez-vous de l'entraînement !", statut: proposé}
-  - en: "Win This Day!"
-    fr: "Cette journée sera nôtre !"
-    statut: validé
-  - {en: "You've Still Got Something Left", fr: Il te reste encore des forces, statut: proposé}
-  - {en: Coordinated Execution, fr: Exécution coordonnée, statut: proposé}
-  - {en: Panic in Their Lines, fr: Panique dans leurs rangs, statut: proposé}
-  - {en: Battle Plan, fr: Plan de bataille, statut: proposé}
-  - {en: "Hustle!", fr: "Plus vite !", statut: proposé}
-  - {en: Instant Retaliation, fr: Riposte instantanée, statut: proposé}
-  - {en: "To Me Squad!", fr: "À moi, escouade !", statut: proposé}
-  - en: Go Now and Speed Well
-    fr: Allez, et que la vitesse vous porte
-    statut: validé
-  - {en: "Finish Them!", fr: "Achevez-les !", statut: proposé}
-  - en: Floodgates Open
-    fr: Ouvrez les vannes
-    statut: validé
-  - en: "I'll Open and You'll Close"
-    fr: "J'entame, tu achèves"
-    statut: validé
-  - {en: "Squad! Hit and Run!", fr: "Escouade ! Frappez et repliez-vous !", statut: proposé}
-  - {en: Their Lack of Focus Is Their Undoing, fr: Leur manque de concentration les perdra, statut: proposé}
-  - en: "Blot Out the Sun!"
-    fr: "Obscurcissez le ciel !"
-    statut: validé
-    note: Volée de traits qui cache le soleil (référence aux Thermopyles).
-  - {en: Counterstrategy, fr: Contre-stratégie, statut: proposé}
-  - {en: No Escape, fr: Pas d'échappatoire, statut: proposé}
-  - {en: "That One Is Mine!", fr: "Celui-là est à moi !", statut: proposé}
+  - {en: Kit Signature Ability, fr: Capacité emblématique de style, statut: proposé, note: "Kit → Style (tableur)."}
+  - {en: Nth-Level Features, fr: Aptitudes de niveau N, statut: proposé}
+  - {en: Nth-Level Doctrine Feature, fr: Aptitude de doctrine de niveau N, statut: proposé}
+  - {en: Nth-Level Doctrine Features Table, fr: Table des aptitudes de doctrine de niveau N, statut: proposé}
+  - {en: Nth-Level Doctrine Ability, fr: Capacité de doctrine de niveau N, statut: proposé}
+  - {en: Nth-Level Insurgent Ability, fr: Capacité d'insurgé de niveau N, statut: proposé}
+  - {en: Nth-Level Mastermind Ability, fr: Capacité de stratège de niveau N, statut: proposé}
+  - {en: Nth-Level Vanguard Ability, fr: Capacité d'avant-garde de niveau N, statut: proposé}
+  - {en: Doctrine Triggered Actions Table, fr: Table des actions déclenchées de doctrine, statut: proposé}
+  - {en: Tactician Advancement Table, fr: Table de progression du tacticien, statut: proposé, note: "D'après « Heroic Advancement » → « Progression héroïque »."}
