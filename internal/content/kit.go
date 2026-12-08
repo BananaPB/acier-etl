@@ -109,9 +109,9 @@ func (p *KitParser) Parse(ctx *context.ContextStack, section *parser.Section) (*
 func deriveKitType(keywords []string) string {
 	joined := contentMdLinkRe.ReplaceAllString(strings.Join(keywords, " "), "$1")
 	switch {
-	case strings.Contains(joined, "Psionic"):
+	case containsAny(joined, psionicKeywords):
 		return "Psionic"
-	case strings.Contains(joined, "Magic"):
+	case containsAny(joined, magicKeywords):
 		return "Magic"
 	}
 	return "Martial"

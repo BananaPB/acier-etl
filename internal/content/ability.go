@@ -199,9 +199,13 @@ var (
 	// Roll", and capture the full characteristics expression verbatim (links kept,
 	// like the sibling effect/distance fields). Non-greedy up to the closing ":**"
 	// — scc: URLs contain ":" but never ":**", so the first ":**" is the real end.
-	powerRollHeaderRe = regexp.MustCompile(`\*\*(?:\[Power Roll\]\([^)]*\)|Power Roll)\s*\+\s*(.+?):\*\*`)
-	tierRe            = regexp.MustCompile(`\*\*([^*]+):\*\*\s*(.+)`)
-	triggerRe         = regexp.MustCompile(`\*\*Trigger:\*\*\s*(.+)`)
+	// The label may be any spelling in powerRollLabels (translated sources), and
+	// a space may precede the colon (French typography). Groups: 1 = linked
+	// label, 2 = bare label, 3 = characteristics expression.
+	powerRollHeaderRe = regexp.MustCompile(`\*\*(?:\[(` + labelAlternation(powerRollLabels) + `)\]\([^)]*\)|(` +
+		labelAlternation(powerRollLabels) + `))\s*\+\s*(.+?)` + labelSpace + `:\*\*`)
+	tierRe    = regexp.MustCompile(`\*\*([^*]+):\*\*\s*(.+)`)
+	triggerRe = regexp.MustCompile(`\*\*(?:` + labelAlternation(triggerLabels) + `)` + labelSpace + `:\*\*\s*(.+)`)
 	// A standalone named-effect line: "**<Label>:** <text>" at the start of a
 	// body line. <Label> is any bold label (Effect, Spend N <Resource>,
 	// Persistent N, Strained, Special, …) — the label is non-greedy up to the
@@ -219,11 +223,11 @@ var (
 // and their "11 or lower"/"12–16"/"17 or higher" spellings).
 func classifyOrderedTier(key string) (string, bool) {
 	switch {
-	case strings.Contains(key, "≤11") || strings.Contains(key, "11 or lower"):
+	case containsAny(key, tier1Spellings):
 		return "tier1", true
-	case strings.Contains(key, "12-16") || strings.Contains(key, "12–16"):
+	case containsAny(key, tier2Spellings):
 		return "tier2", true
-	case strings.Contains(key, "17+") || strings.Contains(key, "17 or higher"):
+	case containsAny(key, tier3Spellings):
 		return "tier3", true
 	default:
 		return "", false
@@ -371,7 +375,9 @@ func extractOrderedEffects(lines []string, fm map[string]any) []map[string]any {
 		// Power-roll header → formula pending for the next tier list; not
 		// itself a block.
 		if m := powerRollHeaderRe.FindStringSubmatch(trimmed); m != nil {
-			pendingRoll = "Power Roll + " + strings.TrimSpace(m[1])
+			// The roll keeps the source's own label ("Power Roll", or its
+			// translation), unlinked, followed by the characteristics verbatim.
+			pendingRoll = m[1] + m[2] + " + " + strings.TrimSpace(m[3])
 			lastWasPlainProse = false
 			continue
 		}
@@ -395,13 +401,13 @@ func extractOrderedEffects(lines []string, fm map[string]any) []map[string]any {
 		// entry preceded it.
 		if m := namedEffectRe.FindStringSubmatch(trimmed); m != nil {
 			label := strings.TrimSpace(m[1])
-			if label == "Trigger" {
+			if isLabel(label, triggerLabels) {
 				curIdx = -1
 				lastWasPlainProse = false
 				continue
 			}
 			text := strings.TrimSpace(m[2])
-			if strings.HasPrefix(label, "Spend ") {
+			if hasAnyPrefix(label, spendPrefixes) {
 				newEntry("", label, text)
 			} else {
 				newEntry(label, "", text)
@@ -480,7 +486,7 @@ func extractPowerRoll(lines []string, fm map[string]any) {
 			matches := powerRollHeaderRe.FindStringSubmatch(trimmed)
 			if matches != nil {
 				if _, exists := fm["power_roll_characteristic"]; !exists {
-					fm["power_roll_characteristic"] = matches[1]
+					fm["power_roll_characteristic"] = strings.TrimSpace(matches[3])
 				}
 				inPowerRoll = true
 			}
@@ -499,15 +505,15 @@ func extractPowerRoll(lines []string, fm map[string]any) {
 		tierKey := matches[1]
 		tierVal := strings.TrimSpace(matches[2])
 
-		if strings.Contains(tierKey, "≤11") || strings.Contains(tierKey, "11 or lower") {
+		if containsAny(tierKey, tier1Spellings) {
 			if _, exists := fm["tier1"]; !exists {
 				fm["tier1"] = tierVal
 			}
-		} else if strings.Contains(tierKey, "12-16") || strings.Contains(tierKey, "12–16") {
+		} else if containsAny(tierKey, tier2Spellings) {
 			if _, exists := fm["tier2"]; !exists {
 				fm["tier2"] = tierVal
 			}
-		} else if strings.Contains(tierKey, "17+") || strings.Contains(tierKey, "17 or higher") {
+		} else if containsAny(tierKey, tier3Spellings) {
 			if _, exists := fm["tier3"]; !exists {
 				fm["tier3"] = tierVal
 			}

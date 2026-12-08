@@ -37,47 +37,43 @@ func (p *ClassParser) Parse(ctx *context.ContextStack, section *parser.Section) 
 	}
 
 	// Extract primary characteristics
-	if v := extractField(body, "Primary Characteristics"); v != "" {
+	if v := extractFieldAny(body, primaryCharLabels); v != "" {
 		fm["primary_characteristics"] = splitCommaList(v)
-	} else if v := extractField(body, "Starting Characteristics"); v != "" {
+	} else if v := extractFieldAny(body, startingCharLabels); v != "" {
 		// Heroes 1.x phrasing: "You start with a Might of 2 and an Agility of
 		// 2, and you can choose one of the following arrays…" — the named
 		// begin-at-2 characteristics are the class's primaries.
-		if names := startingCharRe.FindAllStringSubmatch(stripInlineMarkdown(v), -1); len(names) > 0 {
-			var list []string
-			for _, m := range names {
-				list = append(list, m[1])
-			}
-			fm["primary_characteristics"] = list
+		if names := findStartingCharNames(stripInlineMarkdown(v)); len(names) > 0 {
+			fm["primary_characteristics"] = names
 		}
 	}
 
 	// Base stats for the class landing card (schema fields exist since 2.0.0)
-	if n, ok := extractIntField(body, "Starting Stamina at 1st Level"); ok {
+	if n, ok := extractIntFieldAny(body, startingStaminaLabels); ok {
 		fm["starting_stamina"] = n
 	}
-	if n, ok := extractIntField(body, "Stamina Gained at 2nd and Higher Levels"); ok {
+	if n, ok := extractIntFieldAny(body, staminaPerLevelLabels); ok {
 		fm["stamina_per_level"] = n
 	}
-	if n, ok := extractIntField(body, "Recoveries"); ok {
+	if n, ok := extractIntFieldAny(body, recoveriesLabels); ok {
 		fm["recoveries"] = n
 	}
 
 	// Extract potency fields
-	if v := extractField(body, "Weak Potency"); v != "" {
+	if v := extractFieldAny(body, weakPotencyLabels); v != "" {
 		fm["weak_potency"] = v
 	}
-	if v := extractField(body, "Average Potency"); v != "" {
+	if v := extractFieldAny(body, averagePotencyLabels); v != "" {
 		fm["average_potency"] = v
 	}
-	if v := extractField(body, "Strong Potency"); v != "" {
+	if v := extractFieldAny(body, strongPotencyLabels); v != "" {
 		fm["strong_potency"] = v
 	}
 
 	// Extract skills (natural language text, not a clean comma-separated list)
-	if v := extractField(body, "Skill"); v != "" {
+	if v := extractFieldAny(body, skillLabels); v != "" {
 		fm["skills"] = []string{v}
-	} else if v := extractField(body, "Skills"); v != "" {
+	} else if v := extractFieldAny(body, skillsLabels); v != "" {
 		fm["skills"] = []string{v}
 	}
 
@@ -89,9 +85,31 @@ func (p *ClassParser) Parse(ctx *context.ContextStack, section *parser.Section) 
 	}, nil
 }
 
-// startingCharRe pulls the begin-at-2 characteristic names out of the
-// "Starting Characteristics" prose (after link-stripping).
-var startingCharRe = regexp.MustCompile(`(Might|Agility|Reason|Intuition|Presence) of 2`)
+// startingCharRes pull the begin-at-2 characteristic names out of the
+// "Starting Characteristics" prose (after link-stripping), one pattern per
+// locale (startingCharNamePatterns).
+var startingCharRes = func() []*regexp.Regexp {
+	var res []*regexp.Regexp
+	for _, p := range startingCharNamePatterns {
+		res = append(res, regexp.MustCompile(p))
+	}
+	return res
+}()
+
+// findStartingCharNames returns the characteristic names of the first locale
+// pattern that matches s.
+func findStartingCharNames(s string) []string {
+	for _, re := range startingCharRes {
+		if ms := re.FindAllStringSubmatch(s, -1); len(ms) > 0 {
+			var names []string
+			for _, m := range ms {
+				names = append(names, m[1])
+			}
+			return names
+		}
+	}
+	return nil
+}
 
 // extractIntField reads a bold-labeled field expected to hold a bare integer.
 func extractIntField(body, fieldName string) (int, bool) {
@@ -112,8 +130,12 @@ func extractHeroicResource(body string) string {
 		line = strings.TrimSpace(line)
 		// Match **Heroic Resource: Ferocity** or similar
 		line = strings.ReplaceAll(line, "**", "")
-		if strings.HasPrefix(line, "Heroic Resource:") {
-			return strings.TrimSpace(strings.TrimPrefix(line, "Heroic Resource:"))
+		for _, label := range heroicResourceLabels {
+			if rest, ok := strings.CutPrefix(line, label); ok {
+				if v, ok := strings.CutPrefix(strings.TrimSpace(rest), ":"); ok {
+					return strings.TrimSpace(v)
+				}
+			}
 		}
 	}
 	return ""

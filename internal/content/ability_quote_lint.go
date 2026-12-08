@@ -86,7 +86,12 @@ var abilityQuoteFieldRe = regexp.MustCompile(`(?i)^(` +
 	`|Spend \d+\+? .+` + // Spend 1 Ferocity, Spend 2+ Drama, …
 	`|Power Roll(?: .+)?` + // Power Roll + Might, Power Roll + Your Highest …
 	`|(?:\d+\+? )?Malice` + // Malice, 1+ Malice, 3 Malice
-	`)$`)
+	// French spellings (translated sources, see labels.go); a space may
+	// precede the colon, so the label can end with one.
+	`|Effet|Déclencheur|Spécial|Prérequis|Bénéfice de la marque` +
+	`|Dépensez \d+\+? .+` +
+	`|Jet de puissance(?: .+)?` +
+	`)\s*$`)
 
 // AbilityQuoteIssue is one bold-lead paragraph that sits inside a named ability
 // blockquote but is not part of the ability.

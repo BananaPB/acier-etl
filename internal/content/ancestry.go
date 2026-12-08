@@ -32,7 +32,7 @@ func (p *AncestryParser) Parse(ctx *context.ContextStack, section *parser.Sectio
 	// Extract signature trait name. Source uses two formats:
 	//   1. Inline: **Signature Trait:** Name
 	//   2. Heading: #### Signature Trait: Name (inside child "Traits" section)
-	if v := extractField(body, "Signature Trait"); v != "" {
+	if v := extractFieldAny(body, signatureTraitLabels); v != "" {
 		fm["signature_trait_name"] = v
 	} else if name := findSignatureTraitHeading(section); name != "" {
 		fm["signature_trait_name"] = name
@@ -50,10 +50,12 @@ func (p *AncestryParser) Parse(ctx *context.ContextStack, section *parser.Sectio
 // matching "Signature Trait: <Name>" and returns the name portion.
 func findSignatureTraitHeading(section *parser.Section) string {
 	for _, s := range section.AllSections() {
-		if strings.HasPrefix(s.Heading, "Signature Trait:") {
-			name := strings.TrimSpace(strings.TrimPrefix(s.Heading, "Signature Trait:"))
-			if name != "" {
-				return name
+		for _, label := range signatureTraitLabels {
+			if rest, ok := strings.CutPrefix(s.Heading, label); ok {
+				rest = strings.TrimSpace(rest)
+				if name, ok := strings.CutPrefix(rest, ":"); ok && strings.TrimSpace(name) != "" {
+					return strings.TrimSpace(name)
+				}
 			}
 		}
 	}

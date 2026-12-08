@@ -108,7 +108,10 @@ var (
 	fbParaSplitRe = regexp.MustCompile(`\n[ \t]*\n`)
 	// power-roll header, tolerant of a link-wrapped "Power Roll" label
 	// (mirrors internal/site prHeadRe).
-	fbPRHeadRe = regexp.MustCompile(`(?s)^\*\*(?:\[Power Roll\]\([^)]*\)|Power Roll)\s*\+\s*(.+?):\*\*\s*$`)
+	// Groups: 1 = linked label, 2 = bare label (any powerRollLabels spelling),
+	// 3 = characteristics; a space may precede the colon (French typography).
+	fbPRHeadRe = regexp.MustCompile(`(?s)^\*\*(?:\[(` + labelAlternation(powerRollLabels) + `)\]\([^)]*\)|(` +
+		labelAlternation(powerRollLabels) + `))\s*\+\s*(.+?)` + labelSpace + `:\*\*\s*$`)
 	// a labeled paragraph: "**Effect:** text…" (mirrors internal/site labelRe).
 	// The label class tolerates an scc-linked label ("**3 [Malice](scc.v1:…):**",
 	// "**[End Effect](scc.v1:…):**") — the book links some Malice costs and rule
@@ -216,15 +219,16 @@ func parseRichFeature(block string) (RichFeature, bool) {
 	}
 
 	var (
-		tableSeen   bool
-		pendingRoll string // "+ N" formula from a "**Power Roll + N:**" header, pending until the next tier list consumes it
-		firstSeen   bool   // has the flat legacy PowerRoll (the FIRST tier list only) been set
-		diceTiers   [3]string
-		bareIdx     int
-		structured  bool     // a table / power roll header / tiers / labeled paragraph has been seen (Intro/Trailing split)
-		introProse  []string // bare prose BEFORE the first structured block (lead-in to a test)
-		trailProse  []string // bare prose AFTER a structured block
-		curIdx      = -1     // index into f.Effects of the entry eligible to receive the next tier list; -1 = none
+		tableSeen    bool
+		pendingRoll  string // "+ N" formula from a "**Power Roll + N:**" header, pending until the next tier list consumes it
+		pendingLabel string // that header's own label ("Power Roll" or a translation), for the effect's roll head
+		firstSeen    bool   // has the flat legacy PowerRoll (the FIRST tier list only) been set
+		diceTiers    [3]string
+		bareIdx      int
+		structured   bool     // a table / power roll header / tiers / labeled paragraph has been seen (Intro/Trailing split)
+		introProse   []string // bare prose BEFORE the first structured block (lead-in to a test)
+		trailProse   []string // bare prose AFTER a structured block
+		curIdx       = -1     // index into f.Effects of the entry eligible to receive the next tier list; -1 = none
 	)
 
 	// attach fills the tier list (roll header text + tiers) onto the entry at
@@ -264,7 +268,8 @@ func parseRichFeature(block string) (RichFeature, bool) {
 
 		// Power-roll header → formula for the NEXT tier list; not itself a block.
 		if m := fbPRHeadRe.FindStringSubmatch(tp); m != nil {
-			pendingRoll = "+ " + linkDisplay(strings.TrimSpace(m[1]))
+			pendingRoll = "+ " + linkDisplay(strings.TrimSpace(m[3]))
+			pendingLabel = m[1] + m[2]
 			structured = true
 			continue
 		}
@@ -277,7 +282,7 @@ func parseRichFeature(block string) (RichFeature, bool) {
 
 			head := ""
 			if pendingRoll != "" {
-				head = "Power Roll " + pendingRoll
+				head = pendingLabel + " " + pendingRoll
 			}
 			if !firstSeen {
 				firstSeen = true
@@ -289,7 +294,7 @@ func parseRichFeature(block string) (RichFeature, bool) {
 				}
 				f.PowerRoll = &RichPowerRoll{Formula: pendingRoll, Tiers: tm}
 			}
-			pendingRoll = ""
+			pendingRoll, pendingLabel = "", ""
 			attach(head, t)
 			continue
 		}

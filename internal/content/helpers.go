@@ -9,9 +9,11 @@ import (
 )
 
 var (
-	nonAlphaNum   = regexp.MustCompile(`[^a-z0-9]+`)
-	leadTrail     = regexp.MustCompile(`^-+|-+$`)
-	costSuffixRe  = regexp.MustCompile(`\s*\((\d+\s+\w+)\)\s*$`)
+	nonAlphaNum = regexp.MustCompile(`[^a-z0-9]+`)
+	leadTrail   = regexp.MustCompile(`^-+|-+$`)
+	// Cost suffix "(3 Focus)": the resource word may carry accents in a
+	// translated source ("(5 Piété)"), which ASCII-only \w would miss.
+	costSuffixRe  = regexp.MustCompile(`\s*\((\d+\s+[\p{L}\p{N}_]+)\)\s*$`)
 	domainsLineRe = regexp.MustCompile(`(?m)^\*\*Domains:\*\*\s*(.+)$`)
 )
 
