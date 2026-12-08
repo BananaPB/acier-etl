@@ -147,3 +147,10 @@ complements:
   - {en: Nth-Level Vanguard Ability, fr: Capacité d'avant-garde de niveau N, statut: proposé}
   - {en: Doctrine Triggered Actions Table, fr: Table des actions déclenchées de doctrine, statut: proposé}
   - {en: Tactician Advancement Table, fr: Table de progression du tacticien, statut: proposé, note: "D'après « Heroic Advancement » → « Progression héroïque »."}
+  # Libellés structurels reconnus par le parseur (internal/content/labels.go).
+  # Les modifier ici impose de modifier aussi labels.go, sinon les champs JSON se vident.
+  - {en: Primary Characteristics, fr: Caractéristiques principales, statut: proposé}
+  - {en: Starting Characteristics, fr: Caractéristiques de départ, statut: proposé}
+  - {en: Starting Stamina at 1st Level, fr: Vitalité de départ au niveau 1, statut: proposé}
+  - {en: Stamina Gained at 2nd and Higher Levels, fr: Vitalité gagnée aux niveaux 2 et supérieurs, statut: proposé}
+  - {en: "11 or lower / 17 or higher (paliers)", fr: "11 ou moins / 17 ou plus", statut: proposé}
